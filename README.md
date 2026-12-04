@@ -22,7 +22,7 @@ CSS
 {% for style in site.userstyles %}
  * [{{ style.name }} `{{ style.version }}`]({{ style.file.path | relative_url }})
 
-   {% if script.description %}{{ script.description }}{% endif %}
+   {% if style.description %}{{ style.description }}{% endif %}
 {% endfor %}
 
 {% endif %}
