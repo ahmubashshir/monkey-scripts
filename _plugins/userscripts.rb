@@ -81,7 +81,8 @@ module UserAsset
     def collect_metadata(site, dirs, extension, parser)
       site.static_files.filter_map do |file|
         next unless file.name.end_with?(".user.#{extension}")
-        next unless dirs.any? { |dir| file.path.include?("/#{dir}/") }
+        relpath = file.relative_path.delete_prefix(File::SEPARATOR)
+        next unless dirs.include?(relpath.split(File::SEPARATOR).first)
 
         meta = parser.call(File.read(file.path))
         next unless meta
